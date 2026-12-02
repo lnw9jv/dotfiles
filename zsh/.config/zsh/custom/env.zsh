@@ -38,6 +38,7 @@ Darwin)
         $HOMEBREW_PREFIX/opt/ruby/bin
         $HOMEBREW_PREFIX/opt/curl/bin
         $HOMEBREW_PREFIX/opt/libpq/bin
+        $HOMEBREW_PREFIX/opt/mysql-client/bin
         $path
     )
 
