@@ -372,6 +372,12 @@
         "repo": "google/elephant-goldfish-model"
       },
       "autoUpdate": true
+    },
+    "google-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "google/skills"
+      }
     }
   },
   "sandbox": {
