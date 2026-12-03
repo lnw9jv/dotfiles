@@ -314,7 +314,8 @@
     "code-modernization@claude-plugins-official": true,
     "hookify@claude-plugins-official": true,
     "modern-web-guidance@googlechrome": true,
-    "egm@egm": true
+    "egm@egm": true,
+    "ecc@ecc": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -377,6 +378,12 @@
       "source": {
         "source": "github",
         "repo": "google/skills"
+      }
+    },
+    "ecc": {
+      "source": {
+        "source": "github",
+        "repo": "affaan-m/ECC"
       }
     }
   },
