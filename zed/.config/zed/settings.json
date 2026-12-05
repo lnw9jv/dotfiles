@@ -27,6 +27,9 @@
     "dock": "right"
   },
   "agent_servers": {
+    "pi-acp": {
+      "type": "registry"
+    },
     "antigravity-acp": {
       "type": "registry"
     },
