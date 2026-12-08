@@ -88,6 +88,19 @@
           }
         ]
       }
+    ],
+    "PreSkillShellCommand": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/block-skill-shell.sh",
+            "timeout": 5,
+            "onFailure": "block"
+          }
+        ]
+      }
     ]
   },
   "enabledPlugins": {
@@ -141,13 +154,6 @@
       },
       "autoUpdate": true
     },
-    "claude-community": {
-      "source": {
-        "source": "github",
-        "repo": "anthropics/claude-plugins-community"
-      },
-      "autoUpdate": true
-    },
     "googlechrome": {
       "source": {
         "source": "github",
@@ -166,7 +172,8 @@
       "source": {
         "source": "github",
         "repo": "google/skills"
-      }
+      },
+      "autoUpdate": true
     }
   },
   "sandbox": {
@@ -195,6 +202,7 @@
   "tui": "fullscreen",
   "theme": "dark",
   "editorMode": "vim",
+  "bashEditDiffEnabled": true,
   "agentPushNotifEnabled": true,
   "cleanupPeriodDays": 14
 }
