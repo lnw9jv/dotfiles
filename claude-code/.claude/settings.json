@@ -4,37 +4,7 @@
     "SUPERPOWERS_DISABLE_TELEMETRY": "1"
   },
   "attribution": {},
-  "permissions": {
-    "deny": [
-      "Bash(sudo:*)",
-      "Bash(rm:*)",
-      "Bash(git push --force:*)",
-      "Bash(rtk git push --force:*)",
-      "Bash(git push -f:*)",
-      "Bash(rtk git push -f:*)",
-      "Bash(git reset --hard:*)",
-      "Bash(terraform destroy:*)",
-      "Bash(rtk terraform destroy:*)",
-      "Bash(kubectl delete:*)",
-      "Bash(rtk kubectl delete:*)",
-      "Read(//**/.env)",
-      "Read(//**/.env.*)",
-      "Read(//**/*.pem)",
-      "Read(//**/*.key)",
-      "Read(//**/*.p12)",
-      "Read(//**/*.tfvars)",
-      "Read(//**/*.tfstate*)",
-      "Read(//**/*vault_pass*)",
-      "Read(//**/secrets/**)",
-      "Read(~/.ssh/**)",
-      "Read(~/.gnupg/**)",
-      "Read(~/.aws/**)",
-      "Read(~/.kube/**)",
-      "Read(~/.netrc)",
-      "Read(~/.git-credentials)",
-      "Read(~/.docker/config.json)"
-    ]
-  },
+  "permissions": {},
   "hooks": {
     "PreToolUse": [
       {
@@ -145,7 +115,6 @@
       "autoUpdate": true
     }
   },
-  "advisorModel": "opus",
   "tui": "fullscreen",
   "theme": "dark",
   "editorMode": "vim",
