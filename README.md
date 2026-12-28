@@ -1,128 +1,135 @@
-# dotfiles
+# 🍵 Dotfiles
 
-Personal macOS configuration managed as a collection of independent [GNU Stow](https://www.gnu.org/software/stow/) packages.
+![macOS](https://img.shields.io/badge/macOS-303446?logo=apple&logoColor=c6d0f5)
+[![GNU Stow](https://img.shields.io/badge/GNU_Stow-a6d189?labelColor=303446)](https://www.gnu.org/software/stow/)
+[![Catppuccin Frappé](https://img.shields.io/badge/Catppuccin-Frapp%C3%A9-ca9ee6?labelColor=303446)](https://github.com/catppuccin/catppuccin)
+[![MIT License](https://img.shields.io/badge/license-MIT-8caaee?labelColor=303446)](LICENSE)
 
-Each package directory mirrors paths below `$HOME`, so configurations can be installed individually instead of treating the repository as an all-or-nothing setup.
+My macOS terminal setup, with Catppuccin Frappé and JetBrainsMono Nerd Font Mono.
+Each tool has its own GNU Stow package, so you can try a single config or combine several.
 
-## Highlights
+[Overview](#overview) · [Quick start](#quick-start) · [Packages](#packages) · [Maintenance](#maintenance) · [Notes](#notes)
 
-- **Shells:** Zsh with [zinit](https://github.com/zdharma-continuum/zinit), plus Bash, Fish, and Nushell configurations.
-- **Editors:** Helix, Neovim, Vim, and Zed.
-- **Terminals:** Ghostty, Kitty, WezTerm, and tmux.
-- **CLI and TUI tools:** Starship, Yazi, Television, Lazygit, k9s, Herdr, and Sofka.
-- **AI tools:** Claude Code and OpenCode.
-- **Look and feel:** Catppuccin Frappé across supported tools, paired with JetBrainsMono Nerd Font Mono.
+## Overview
 
-## Quick Start
+| Category | Configs |
+| --- | --- |
+| Shells | [Zsh](zsh/), [Bash](bash/), [Fish](fish/), [Nushell](nushell/) |
+| Prompt & highlighting | [Starship](starship/), [Fast Syntax Highlighting](fsh/) |
+| Editors | [Neovim](neovim/), [Helix](helix/), [Vim](vim/), [Zed](zed/) |
+| Terminals | [Ghostty](ghostty/), [Kitty](kitty/), [WezTerm](wezterm/), [tmux](tmux/) |
+| Files & search | [Yazi](yazi/), [Television](tv/) |
+| Developer tools | [Lazygit](lazygit/), [k9s](k9s/), [Sofka](sofka/), [Herdr](herdr/), [Herdr App](herdr-app/) |
+| AI | [Claude Code](claude-code/) |
 
-### Prerequisites
+The [custom Zsh plugins](zsh/.config/zsh/custom/plugins/) include integrations for
+[awsctx](zsh/.config/zsh/custom/plugins/awsctx.plugin.zsh),
+[Codex](zsh/.config/zsh/custom/plugins/codex.plugin.zsh), and
+[Pulumi](zsh/.config/zsh/custom/plugins/pulumi.plugin.zsh).
 
-- macOS
-- [Homebrew](https://brew.sh/)
-- Git
-- GNU Stow
+## Quick start
 
-Install Stow with Homebrew:
+On macOS with [Homebrew](https://brew.sh/) and Git installed, preview the links for Zsh, Ghostty, and Neovim:
 
 ```sh
 brew install stow
-```
-
-Clone the repository into your home directory:
-
-```sh
-git clone git@github.com:lnw9jv/dotfiles.git ~/.dotfiles
+git clone https://github.com/lnw9jv/dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
+stow -nv zsh ghostty neovim
 ```
 
-Review a package, then create its symlinks with Stow:
+> [!IMPORTANT]
+> Review the configs and back up any conflicting files before applying changes.
+> Stow links files into your home directory. Install the apps and font separately.
+
+Keep only the package names you want, then run:
 
 ```sh
-stow zsh
-stow ghostty
-stow neovim
+stow zsh ghostty neovim
 ```
-
-Stow targets the parent directory by default, so running these commands from `~/.dotfiles` creates links below `$HOME`.
 
 ## Packages
 
-### Shells and Prompt
+Each package mirrors the paths under `$HOME`. For example, `stow tv` links the Television config into `~/.config/television/`.
+
+<details>
+<summary>Shells and Prompt</summary>
 
 | Package | Configuration |
 | --- | --- |
-| `bash` | `.bash_profile`, `.bashrc` |
-| `fish` | `.config/fish/` |
-| `nushell` | `.config/nushell/` |
-| `starship` | `.config/starship.toml` |
-| `zsh` | `.zshrc`, `.zshenv`, `.zprofile`, and custom plugins |
+| [`bash`](bash/) | `.bash_profile`, `.bashrc` |
+| [`fish`](fish/) | `.config/fish/` |
+| [`nushell`](nushell/) | `.config/nushell/` |
+| [`starship`](starship/) | `.config/starship.toml` |
+| [`zsh`](zsh/) | `.zshrc`, `.zshenv`, `.zprofile`, and custom plugins |
 
-### Editors
+</details>
 
-| Package | Configuration |
-| --- | --- |
-| `helix` | `.config/helix/` |
-| `neovim` | `.config/nvim/` |
-| `vim` | `.vimrc` |
-| `zed` | `.config/zed/` |
-
-### Terminals and Multiplexers
+<details>
+<summary>Editors</summary>
 
 | Package | Configuration |
 | --- | --- |
-| `ghostty` | `.config/ghostty/` |
-| `kitty` | `.config/kitty/` |
-| `tmux` | `.tmux.conf` |
-| `wezterm` | `.config/wezterm/` |
+| [`helix`](helix/) | `.config/helix/` |
+| [`neovim`](neovim/) | `.config/nvim/` |
+| [`vim`](vim/) | `.vimrc` |
+| [`zed`](zed/) | `.config/zed/` |
 
-### CLI and TUI Tools
+</details>
 
-| Package | Configuration |
-| --- | --- |
-| `fsh` | `.config/fsh/` |
-| `herdr` | `.config/herdr/` |
-| `k9s` | `.config/k9s/` |
-| `lazygit` | `.config/lazygit/` |
-| `sofka` | `.config/sofka/` |
-| `tv` | `.config/television/` |
-| `yazi` | `.config/yazi/` |
-
-### AI Tools
+<details>
+<summary>Terminals and Multiplexers</summary>
 
 | Package | Configuration |
 | --- | --- |
-| `claude-code` | `.claude/` |
-| `opencode` | `.config/opencode/` |
+| [`ghostty`](ghostty/) | `.config/ghostty/` |
+| [`kitty`](kitty/) | `.config/kitty/` |
+| [`tmux`](tmux/) | `.tmux.conf` |
+| [`wezterm`](wezterm/) | `.config/wezterm/` |
+
+</details>
+
+<details>
+<summary>CLI and TUI Tools</summary>
+
+| Package | Configuration |
+| --- | --- |
+| [`fsh`](fsh/) | `.config/fsh/` |
+| [`herdr`](herdr/) | `.config/herdr/` |
+| [`herdr-app`](herdr-app/) | `.config/herdr-app/` |
+| [`k9s`](k9s/) | `.config/k9s/` |
+| [`lazygit`](lazygit/) | `.config/lazygit/` |
+| [`sofka`](sofka/) | `.config/sofka/` |
+| [`tv`](tv/) | `.config/television/` |
+| [`yazi`](yazi/) | `.config/yazi/` |
+
+</details>
+
+<details>
+<summary>AI Tools</summary>
+
+| Package | Configuration |
+| --- | --- |
+| [`claude-code`](claude-code/) | `.claude/` |
+
+</details>
 
 ## Maintenance
 
-Install another package after cloning:
+Run these commands from `~/.dotfiles`. Stow uses the parent directory as its default target.
 
-```sh
-stow yazi
-```
-
-Refresh links after files or directories move inside a package:
-
-```sh
-stow --restow zsh
-```
-
-Remove a package's symlinks without deleting its source files:
-
-```sh
-stow --delete zsh
-```
-
-Preview what Stow would change before applying it:
-
-```sh
-stow --simulate --verbose zsh
-```
+| Command | Action |
+| --- | --- |
+| `stow -nv zsh` | Preview changes without writing anything |
+| `stow zsh` | Link the package |
+| `stow -R zsh` | Refresh links after moving or renaming files |
+| `stow -D zsh` | Remove links and keep the source files in this repo |
 
 ## Notes
 
-- These configurations are personal and opinionated. Review a package before linking it into your home directory.
-- Existing files at a target path may conflict with Stow. Back them up or move them before installing the corresponding package.
-- Applications are not installed automatically. Some configurations, including Zsh and Neovim, bootstrap plugin managers and may download dependencies when first started.
-- Packages are intentionally independent, so install only the ones relevant to your setup.
+- Editing a linked file also changes the copy in this repository.
+- Zsh and Neovim may download plugin managers and dependencies on first launch.
+
+## License
+
+[MIT](LICENSE)
